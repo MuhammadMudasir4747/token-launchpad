@@ -10,10 +10,27 @@ contract Factory {
     uint256 public immutable fee;
     address public owner;
 
+    mapping(address => TokenSale) public tokenToSale;
+
+
+//template for TokenSale;
+    struct TokenSale{
+        address token;
+        string name;
+        address creator;
+        uint256 sold;
+        uint256 raise;
+        bool isOpen;
+    }
+
     constructor(uint256 _fee){
         fee = _fee;
         owner = msg.sender; //  the person who is sending the transaction(blockchaion wallet address)
         //who is calling this fucntion basically the person who deploys the contract.
+    }
+
+    function getTokenSale(uint256 _index) public view returns (TokenSale memory){
+        return tokenToSale[tokens[_index]];
     }
 
     function create(string memory _name, string memory _symbol)
@@ -28,6 +45,21 @@ contract Factory {
         totalTokens++;
 
         //list the token for sale
+
+        TokenSale memory sale = TokenSale(
+            address(token),
+            _name,
+            msg.sender,
+            0,
+            0,
+            true
+        );
+
+        tokenToSale[address(token)] = sale;
+
+
+
+
         //tell people it is live
     }
 

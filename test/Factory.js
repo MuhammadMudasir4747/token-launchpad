@@ -98,6 +98,26 @@ describe("Factory", function () {
         console.log("Token total supply is: ", balance.toString());
     });
 
- 
+    //updating the eth balance
+    it("should update the eth balance correctly", async function(){
+        const {deployedContract} = await loadFixture(deployFactoryFixture);
 
+        const balance = await ethers.provider.getBalance(await deployedContract.getAddress());
+        expect(balance).to.equal(FEE);
+    })
+
+
+    it("should create the sale ", async function(){
+        const {deployedContract, token, creator} = await loadFixture(deployFactoryFixture);
+        const count = await deployedContract.totalTokens();
+        expect(count).to.equal(1);
+        console.log("Total count of created tokens is ", count.toString());
+
+        //getting items froms sale
+        const sale = await deployedContract.getTokenSale(0);
+        expect(sale.token).to.equal(await token.getAddress());
+        console.log("Sale details: ", sale);
+        
+
+    })
 });
